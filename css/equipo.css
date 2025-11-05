@@ -1,0 +1,174 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background-color: #f5f5f5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-title {
+  font-size: 4.5rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  color: #9449b4;
+  margin-bottom: 40px;
+}
+
+.carousel-container {
+  width: 100%;
+  max-width: 1200px;
+  height: 450px;
+  position: relative;
+  perspective: 1000px;
+}
+
+.carousel-track {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.8s ease;
+}
+
+.card {
+  position: absolute;
+  width: 280px;
+  height: 380px;
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(162, 48, 255, 0.15);
+  cursor: pointer;
+  transition: all 0.8s ease;
+}
+
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: all 0.5s ease;
+}
+
+.card.center img {
+  filter: none;
+}
+
+.card.left-1 img,
+.card.right-1 img,
+.card.left-2 img,
+.card.right-2 img {
+  filter: grayscale(100%);
+}
+
+.member-info {
+  position: absolute;
+  bottom: 10px;
+  left: 0;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.8);
+  text-align: center;
+  padding: 10px;
+}
+
+.member-name {
+  color: rgb(150, 71, 173);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.member-role {
+  color: #848696;
+  font-size: 1rem;
+}
+
+.card.center {
+  z-index: 10;
+  transform: scale(1.1) translateZ(0);
+}
+
+.card.left-1 {
+  transform: translateX(-220px) scale(0.9);
+  z-index: 5;
+}
+
+.card.right-1 {
+  transform: translateX(220px) scale(0.9);
+  z-index: 5;
+}
+
+.card.left-2 {
+  transform: translateX(-400px) scale(0.8);
+  z-index: 1;
+  opacity: 0.6;
+}
+
+.card.right-2 {
+  transform: translateX(400px) scale(0.8);
+  z-index: 1;
+  opacity: 0.6;
+}
+
+.card.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.nav-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(147, 84, 172, 0.7);
+  color: white;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: 0.3s;
+  z-index: 20;
+}
+
+.nav-arrow:hover {
+  transform: translateY(-50%) scale(1.1);
+  background: rgba(147, 84, 172, 0.9);
+}
+
+.nav-arrow.left {
+  left: 30px;
+}
+
+.nav-arrow.right {
+  right: 30px;
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 30px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(146, 80, 190, 0.5);
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.dot.active {
+  background: rgb(147, 84, 172);
+}
